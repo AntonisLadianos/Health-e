@@ -1,5 +1,6 @@
 // ignore_for_file: empty_catches, constant_identifier_names
 
+import 'package:app/core/security/password_hasher.dart';
 import 'package:app/features/auth/models/user_model.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
@@ -9,7 +10,7 @@ class DbHelper {
   static Database? _db;
   //variables
   static const String dbName = 'my_app.db';
-  static const int version = 1;
+  static const int version = 2;
 
 //for table users
   static const String tableUser = 'user';
@@ -54,7 +55,8 @@ class DbHelper {
 
   initDb() async {
     String path = join(await getDatabasesPath(), dbName);
-    var db = await openDatabase(path, version: version, onCreate: _onCreate);
+    var db = await openDatabase(path,
+        version: version, onCreate: _onCreate, onUpgrade: _onUpgrade);
     return db;
   }
 
@@ -98,20 +100,38 @@ class DbHelper {
         ")");
   }
 
+  // Version 1 stored passwords as plain text, so hash the existing ones.
+  Future<void> _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      final users = await db.query(tableUser, columns: [Email, password]);
+      for (final user in users) {
+        await db.update(
+          tableUser,
+          {password: await PasswordHasher.hash(user[password] as String)},
+          where: '$Email = ?',
+          whereArgs: [user[Email]],
+        );
+      }
+    }
+  }
+
 // USER REGISTRATION
   Future<int> saveData(UserModel user) async {
     var dbClient = await db;
-    var res = await dbClient!.insert(tableUser, user.toMap());
+    var res = await dbClient!.insert(tableUser, {
+      ...user.toMap(),
+      password: await PasswordHasher.hash(user.mpassword),
+    });
     return res;
   }
 
   Future<UserModel?> getLoginUser(String email, String upass) async {
     var dbClient = await db;
-    var res = await dbClient!.rawQuery("SELECT * FROM $tableUser WHERE "
-        "$Email = '$email' AND "
-        "$password = '$upass' ");
+    var res = await dbClient!.query(tableUser,
+        where: '$Email = ?', whereArgs: [email], limit: 1);
 
-    if (res.isNotEmpty) {
+    if (res.isNotEmpty &&
+        await PasswordHasher.verify(upass, res.first[password] as String)) {
       return UserModel.formMap(res.first);
     }
     return null;
@@ -119,15 +139,22 @@ class DbHelper {
 
   Future<int> updateUser(UserModel user) async {
     var dbClient = await db;
-    var res = await dbClient!.update(tableUser, user.toMap(),
+    final data = user.toMap();
+    // An empty password means the user did not change it.
+    if (user.mpassword.isEmpty) {
+      data.remove(password);
+    } else {
+      data[password] = await PasswordHasher.hash(user.mpassword);
+    }
+    var res = await dbClient!.update(tableUser, data,
         where: '$Email=?', whereArgs: [user.email]);
     return res;
   }
 
   Future<UserModel?> checkEmail(String email) async {
     var dbClient = await db;
-    var res = await dbClient!.rawQuery("SELECT * FROM $tableUser WHERE "
-        "$Email = '$email'  ");
+    var res = await dbClient!.query(tableUser,
+        where: '$Email = ?', whereArgs: [email], limit: 1);
 
     if (res.isNotEmpty) {
       return null;
@@ -147,27 +174,6 @@ class DbHelper {
 
     if (res.isNotEmpty) {
       return res.first[profileImage] as String?;
-    }
-    return null;
-  }
-
-  // Method to check if the email exists in the database
-  Future<bool> checkEmailExistence(String email) async {
-    var dbClient = await db;
-    var res = await dbClient!
-        .rawQuery("SELECT * FROM $tableUser WHERE $Email = '$email'");
-
-    return res.isNotEmpty;
-  }
-
-  // Method to retrieve the password associated with the email
-  Future<String?> getPassword(String email) async {
-    var dbClient = await db;
-    var res = await dbClient!
-        .rawQuery("SELECT $password FROM $tableUser WHERE $Email = '$email'");
-
-    if (res.isNotEmpty) {
-      return res.first[password] as String?;
     }
     return null;
   }

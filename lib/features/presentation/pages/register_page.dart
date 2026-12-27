@@ -78,7 +78,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       context, "Unexepcted Error. Please Try Again Later!");
                 },
               );
-              print("$email" "\n$rpass");
             }
           },
         );
