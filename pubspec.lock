@@ -226,7 +226,7 @@ packages:
     source: hosted
     version: "0.3.4+2"
   crypto:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: crypto
       sha256: "1e445881f28f22d6140f181e07737b22f1e099a5e1ff94b0af2f9e4a463f4855"
@@ -813,14 +813,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.3.2"
-  mailer:
-    dependency: "direct main"
-    description:
-      name: mailer
-      sha256: db61f51ea301e8dcbfe5894e037ccd30a6246eb0a7bcfa007aefa2fc11a8f96e
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.5.0"
   markdown:
     dependency: transitive
     description:

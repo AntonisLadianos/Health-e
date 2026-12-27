@@ -63,7 +63,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       lNameController.text = sp.getString('last_name')!;
       emailController.text = sp.getString('email')!;
       bDateController.text = sp.getString('date_of_birth')!;
-      passController.text = sp.getString('password')!;
       profileimg = sp.getString('profile_photo')!;
     });
   }
@@ -114,7 +113,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     sp.setString("last_name", user.last_name);
     sp.setString("email", user.email);
     sp.setString("date_of_birth", user.date_of_birth);
-    sp.setString("password", user.mpassword);
+    sp.remove("password");
     sp.setString("profile_photo", user.profileimg);
   }
 
@@ -234,7 +233,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             passwordVisible ? LineIcons.eyeSlash : LineIcons.eye,
           ),
         ),
-        labelText: 'Password',
+        labelText: 'New Password (optional)',
         prefixIcon: Icon(LineIcons.fingerprint),
       ),
     );

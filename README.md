@@ -1,62 +1,44 @@
-# Health-e 📱 ![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-1.0-blue)
+# Health-e 📱
 
+![License](https://img.shields.io/badge/license-MIT-green) ![Version](https://img.shields.io/badge/version-1.0-blue)
 
+Health-e is a Flutter app that helps people with chronic conditions or pain track their symptoms and pain levels every day. Entries appear in a calendar and in charts, so patients and doctors can quickly see how things change over time.
 
+I built it as my BSc thesis in Informatics Engineering, during my internship.
 
-## Overview 📝
+## Features
 
-Health-e is a mobile app designed to help patients with chronic diseases or pain track their symptoms and pain levels daily. The app features an easy-to-use interface for logging symptoms, visualizing data through graphs, and completing a pain severity questionnaire. This information can be crucial for both patients and doctors to quickly assess a patient’s medical history.
+- Log symptoms and pain, with dates and intensity
+- Calendar view of past entries
+- Charts of symptoms and pain over time
+- Pain severity questionnaire
+- List of chronic conditions
+- Local accounts with salted, hashed passwords
 
-## Features 🚀
+## Built with
 
-- User-friendly interface for tracking symptoms
-- Calendar view for easy navigation of logged entries
-- Secure login and registration
-- Detailed history for monitoring chronic conditions
-  
-  ## Installation 🛠️
+- **Flutter** and **Dart**
+- **Provider** for state management
+- **SQLite** (sqflite) for local storage
+- **Syncfusion** charts and calendar
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/AntonisLadianos/Health-e.git
+## Getting started
 
-2. Navigate to the project directory:
-   ```bash
-   cd Health-e
+```bash
+git clone https://github.com/AntonisLadianos/Health-e.git
+cd Health-e
+flutter pub get
+flutter run
+```
 
-3. Install dependencies:
-   ```bash
-   flutter pub get
-   
-4. Run the app:
-   ```bash
-   flutter run
+Run the tests with `flutter test`.
 
-## Technologies Used 🧰
-- **Flutter**: For building the mobile app.
-- **Dart**: Primary programming language.
-- **SQLite**: For local database.
+## Known limitations
 
-## Contributing 🤝
-Contributions are welcome! Please fork this repository and submit a pull request with your changes.
+- All data stays on the device. There is no backend or sync.
+- The local database is not encrypted.
+- A forgotten password cannot be recovered. Doing that safely needs a server that can verify the user's email.
 
-## License 📄
-This project is licensed under the MIT License - see the [LICENSE](https://github.com/AntonisLadianos/Health-e/blob/main/LICENSE) file for details.
-=======
-# app
+## License
 
-A new Flutter project.
-
-## Getting Started
-
-This project is a starting point for a Flutter application.
-
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-ac91f3e (Refactor: feature-based structure and import fixes)
+MIT. See [LICENSE](LICENSE).

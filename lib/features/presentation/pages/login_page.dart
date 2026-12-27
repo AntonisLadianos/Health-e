@@ -4,7 +4,6 @@ import 'package:app/core/db/db_helper.dart';
 import 'package:app/core/db/helper.dart';
 import 'package:app/features/auth/models/user_model.dart';
 import 'package:app/home/presentation/pages/bottom_nav_bar.dart';
-import 'package:app/features/presentation/pages/forgot_pass_page.dart';
 import 'package:app/features/presentation/pages/register_page.dart';
 import 'package:app/core/utils/const.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +67,8 @@ class _NewLoginSceenState extends State<NewLoginSceen> {
     sp.setString("last_name", user.last_name);
     sp.setString("email", user.email);
     sp.setString("date_of_birth", user.date_of_birth);
-    sp.setString("password", user.mpassword);
+    // Older versions kept the password here.
+    sp.remove("password");
     sp.setString("profile_photo", user.profileimg);
   }
 
@@ -116,7 +116,7 @@ class _NewLoginSceenState extends State<NewLoginSceen> {
                             _emailInput(),
                             SizedBox(height: 20),
                             _passwordInput(),
-                            _forgotPassword(),
+                            SizedBox(height: 20),
                             _loginButton(),
                             _signUpButton(),
                           ],
@@ -168,24 +168,6 @@ class _NewLoginSceenState extends State<NewLoginSceen> {
         child: Text(
           "LOGIN",
           style: TextStyle(fontWeight: FontWeight.bold),
-        ),
-      ),
-    );
-  }
-
-//Forgot Password
-  TextButton _forgotPassword() {
-    return TextButton(
-      onPressed: () {
-        Navigator.of(context).push(MaterialPageRoute(
-          builder: (context) => ForgotScreen(),
-        ));
-      },
-      child: Text(
-        "Forgot Password?",
-        style: TextStyle(
-          fontSize: 16,
-          color: Colors.white,
         ),
       ),
     );
